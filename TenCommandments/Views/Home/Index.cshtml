@@ -1,0 +1,259 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - The Big Ten</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #f5f5f5;
+            font-family: 'Open Sans', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6,
+        .display-4,
+        .navbar-brand {
+            font-family: 'Merriweather', serif;
+            color: #f2858e !important; /* Updated to soft coral */
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0d0d0d;
+            border-bottom: 1px solid #7a2246; /* Updated to deep burgundy */
+        }
+
+        .navbar-brand, .nav-link {
+            color: #f2858e !important; /* Updated to soft coral */
+        }
+
+            .nav-link:hover {
+                color: #ffa8b0 !important; /* Lighter coral for hover */
+            }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: #7a2246; /* Updated to deep burgundy */
+            border-color: #7a2246;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background-color: #5c1a35; /* Darker burgundy */
+                border-color: #5c1a35;
+                color: #ffffff;
+            }
+
+        .btn-accent {
+            background-color: #f2858e; /* Soft coral */
+            border-color: #f2858e;
+            color: #0d0d0d; /* Dark text for contrast */
+            font-weight: bold;
+        }
+
+            .btn-accent:hover {
+                background-color: #e0747d; /* Slightly darker coral */
+                border-color: #e0747d;
+                color: #0d0d0d;
+            }
+
+        /* Hero Section */
+        .hero-card {
+            position: relative;
+            background: url('/images/moses.jpg') center/cover no-repeat;
+            border-radius: 15px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            color: #fff;
+            overflow: hidden;
+        }
+
+            .hero-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(10, 10, 10, 0.7); /* Darker overlay for better contrast */
+            }
+
+            .hero-card > * {
+                position: relative;
+                z-index: 1;
+            }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f2858e !important; /* Soft coral */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-quote {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .hero-button {
+            background-color: #7a2246; /* Deep burgundy */
+            color: #ffffff !important;
+            padding: 14px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            transition: 0.3s ease;
+            border: 2px solid #7a2246;
+        }
+
+            .hero-button:hover {
+                background-color: transparent;
+                color: #f2858e !important; /* Soft coral */
+                border: 2px solid #f2858e;
+            }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #1a1a1a; /* Dark card background */
+            color: #f5f5f5;
+            height: 100%;
+            border: 1px solid #7a2246; /* Burgundy border */
+        }
+
+            .card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 8px 20px rgba(122, 34, 70, 0.4); /* Burgundy shadow */
+            }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f2858e; /* Soft coral */
+        }
+
+        .card-text {
+            font-size: 1rem;
+            color: #e0e0e0; /* Light gray for better readability */
+        }
+
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid #7a2246; /* Burgundy border */
+        }
+
+        /* Section Titles */
+        .section-title {
+            color: #f2858e !important; /* Soft coral */
+            position: relative;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+            .section-title:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 3px;
+                background-color: #7a2246; /* Burgundy underline */
+                border-radius: 2px;
+            }
+
+        /* Footer */
+        .footer {
+            background-color: #0d0d0d;
+            color: #f5f5f5;
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid #7a2246; /* Burgundy border */
+        }
+
+            .footer a {
+                color: #f2858e; /* Soft coral */
+            }
+
+        /* Additional elements */
+        .blockquote-footer {
+            color: #b8b8b8; /* Muted color for secondary text */
+        }
+
+        /* Custom backgrounds for specific elements */
+        .highlight-bg {
+            background-color: rgba(122, 34, 70, 0.1); /* Subtle burgundy background */
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #7a2246;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            <div class="hero-card text-center">
+                <h1 class="hero-title">The Big Ten</h1>
+                <p class="hero-quote">Ever wonder where our sense of right and wrong comes from? Let's go back to the source.</p>
+                <a asp-controller="Commandments" asp-action="Index" class="btn hero-button btn-lg">Explore the Commandments</a>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="/images/historical-context.jpg" class="card-img-top" alt="Historical Context">
+                        <div class="card-body">
+                            <h3 class="section-title">Historical Context</h3>
+                            <p class="card-text">So, the Ten Commandments? They go way back — like ancient-times-back. According to the Bible, God gave them to Moses on Mount Sinai after the Israelites escaped slavery in Egypt. Picture a dramatic mountain scene, thunder, maybe some divine glow — and boom, Moses walks down with two stone tablets that basically lay out the moral ground rules.</p>
+                            <p class="card-text">These commandments weren't just about religion; they were like the original "how to not be a jerk" guide. Stuff like "don't steal," "don't lie," "respect your parents," and "maybe don't murder people" — all pretty solid advice. They helped shape how people thought about right and wrong, and even influenced modern laws and ethics.</p>
+                            <p class="card-text">Fast forward a few thousand years, and they're still talked about — in churches, classrooms, courtrooms, and even pop culture. Whether you're religious or not, they've left a pretty big mark on how society thinks about justice, respect, and responsibility.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="/images/modern-relevance.jpg" class="card-img-top" alt="Modern Relevance">
+                        <div class="card-body">
+                            <h3 class="section-title">Modern Relevance</h3>
+                            <p class="card-text">Whether you're navigating workplace drama, figuring out how to treat others online, or just trying to be a decent human, these principles offer a kind of moral compass. They're like timeless reminders that some things — like kindness, integrity, and accountability — never go out of style.</p>
+                            <p class="card-text">And even outside of religion, you'll see echoes of these ideas in laws, social norms, and everyday decisions. They're baked into how we think about fairness, justice, and what it means to live in a community without driving each other nuts.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="/images/further-study.jpg" class="card-img-top" alt="Further Study">
+                        <div class="card-body">
+                            <h3 class="section-title">Further Study</h3>
+                            <p class="card-text">Each commandment has layers of meaning that go beyond the surface. Want to understand why these ancient rules still matter today? Dive deeper into each one to explore its historical background, ethical implications, and modern applications.</p>
+                            <p class="card-text">You might be surprised at how these ancient guidelines can provide insight into contemporary ethical dilemmas and personal decision-making.</p>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

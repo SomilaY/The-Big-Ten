@@ -1,0 +1,291 @@
+﻿@model TenCommandments.Models.Commandment
+
+@{
+    ViewData["Title"] = Model.Title;
+    // This would be set dynamically based on the commandment ID
+    var commandmentNumber = Model.Id;
+    var commandmentData = new[]
+    {
+        new {
+    Title = "You shall have no other gods before me",
+    Verse = "Exodus 20:3",
+    Explanation = "This one's basically God saying, 'Hey, I'm your one and only — don't go chasing other spiritual vibes.' In ancient times, people were surrounded by all kinds of gods and idols, so this was a bold call to stay loyal and focused. It's about putting God first, not just in belief, but in trust, priorities, and where you look for guidance. In today's world, it's less about golden statues and more about what we give our energy to — money, status, influencers, even our own egos. This commandment is like a reminder to check what's really running the show in your life. Who (or what) gets your deepest loyalty?",
+    Scriptures = new[] {
+        new { Verse = "Deuteronomy 6:14-15", Text = "'Do not follow other gods, the gods of the peoples around you...' This one's a clear warning: don't get swept up in the crowd. It's about staying grounded in your relationship with God, even when other belief systems or distractions are trending." },
+        new { Verse = "Matthew 6:24", Text = "'No one can serve two masters...' Jesus brings it into everyday life — you can't split your loyalty between God and something else (like money, power, or approval). It's a heart-check on what's really driving your choices." },
+        new { Verse = "1 Corinthians 8:5-6", Text = "'...even if there are so-called gods... for us there is but one God...' Paul acknowledges that people may worship all sorts of things, but for believers, there's one true source. It's a reminder to stay anchored, even in a world full of spiritual noise." }
+    }
+},
+new {
+    Title = "You shall not make for yourself an idol",
+    Verse = "Exodus 20:4-6",
+    Explanation = "This is God saying, 'Don’t shrink me down into something you can control or decorate.' Back then, people carved statues or built altars to represent gods they could see and touch. But this commandment flips that — God’s saying, 'I’m bigger than anything you can make. Don’t box me in.' Today, idols aren’t just statues. They’re anything we elevate above God — fame, success, relationships, even our own image. It’s like God’s reminding us: 'Don’t trade real connection with me for something shiny that can’t love you back.'",
+    Scriptures = new[] {
+        new { Verse = "Isaiah 44:9-20", Text = "'Those who make idols are nothing...' Isaiah roasts the idea of carving wood into a god and then using the leftover scraps to cook dinner. It’s a poetic takedown of how silly idol-making really is." },
+        new { Verse = "Psalm 115:4-8", Text = "'Their idols are silver and gold... but they cannot speak, see, hear, or walk.' Idols might look impressive, but they’re lifeless. It’s a reminder that real power and presence come from the living God, not from man-made stuff." },
+        new { Verse = "1 John 5:21", Text = "'Dear children, keep yourselves from idols.' Short and sweet. John’s like a spiritual big brother saying, 'Watch out — don’t let anything sneak in and steal your focus.'" }
+    }
+},
+new {
+    Title = "You shall not misuse the name of the LORD your God",
+    Verse = "Exodus 20:7",
+    Explanation = "This one’s not just about avoiding 'OMG' or swearing — it’s deeper than that. It’s God saying, 'My name matters. Don’t toss it around like it’s just another word.' In ancient times, a name carried weight — it represented someone’s character, authority, and reputation. So misusing God’s name is like misrepresenting who He is. Today, it’s about how we speak about God and how we act in His name. If we claim to follow Him but use His name to judge, manipulate, or fake holiness, that’s misusing it. It’s a call to be real, respectful, and intentional — not just with our words, but with how we live.",
+    Scriptures = new[] {
+        new { Verse = "Leviticus 19:12", Text = "'Do not swear falsely by my name and so profane the name of your God.' This one’s about integrity — don’t drag God’s name into lies or shady deals. It’s a reminder that truth and reverence go hand in hand." },
+        new { Verse = "Matthew 5:33-37", Text = "'...Let your Yes be Yes, and your No, No...' Jesus flips the script: instead of swearing by anything, just be honest. It’s about living in a way that doesn’t need dramatic promises or name-dropping God to prove your point." },
+        new { Verse = "James 3:9-10", Text = "'With the tongue we praise our Lord... and with it we curse human beings...' James calls out the contradiction — how can we bless God and then tear people down with the same mouth? It’s a gut-check on how our speech reflects our faith." }
+    }
+},
+new {
+    Title = "Remember the Sabbath day by keeping it holy",
+    Verse = "Exodus 20:8-11",
+    Explanation = "This one’s God saying, 'Pause. Breathe. Make space for me.' It’s not just about going to church or avoiding chores — it’s about carving out intentional time to rest, reflect, and reconnect. God modeled it Himself after creating the world: six days of work, one day to chill. In today’s hustle culture, Sabbath is countercultural. It’s like God’s built-in reminder that we’re human beings, not just human doings. Whether it’s a full day off or a few sacred hours, Sabbath is about slowing down, unplugging, and remembering what really matters.",
+    Scriptures = new[] {
+        new { Verse = "Genesis 2:2-3", Text = "'By the seventh day God had finished the work... so He rested.' This is where the whole Sabbath idea begins — even God took a break. It sets the tone for rest being sacred, not lazy." },
+        new { Verse = "Mark 2:27", Text = "'The Sabbath was made for man, not man for the Sabbath.' Jesus flips the script — Sabbath isn’t a rigid rule, it’s a gift. It’s meant to serve us, not stress us out." },
+        new { Verse = "Hebrews 4:9-10", Text = "'There remains a Sabbath-rest for the people of God...' This one zooms out spiritually — Sabbath isn’t just a weekly thing, it’s a deeper rest found in trusting God. It’s about letting go of striving and leaning into grace." }
+    }
+},
+new {
+    Title = "Honor your father and your mother",
+    Verse = "Exodus 20:12",
+    Explanation = "This one’s God saying, 'Don’t forget who raised you.' It’s not just about obeying rules or being polite — it’s about showing respect, gratitude, and care to the people who gave you life (or stepped into that role). Honoring doesn’t mean agreeing with everything or pretending things are perfect — it means recognizing their role, their effort, and treating them with dignity. In real life, this can look like listening, forgiving, checking in, or simply not rolling your eyes when they tell the same story for the hundredth time. And for those with complicated family dynamics, honoring might mean setting boundaries with grace or finding healing where there’s been hurt.",
+    Scriptures = new[] {
+        new { Verse = "Ephesians 6:1-3", Text = "'Children, obey your parents in the Lord... that it may go well with you.' Paul brings this commandment into the New Testament and adds a promise — honoring your parents sets you up for a life that flows better." },
+        new { Verse = "Proverbs 23:22", Text = "'Listen to your father... and do not despise your mother when she is old.' This one’s about lifelong respect — not just when you’re a kid, but even as your parents age and roles shift." },
+        new { Verse = "Colossians 3:20", Text = "'Children, obey your parents in everything, for this pleases the Lord.' It’s a reminder that honoring parents isn’t just a family thing — it’s a spiritual act that reflects your relationship with God." }
+    }
+},
+new {
+    Title = "You shall not murder",
+    Verse = "Exodus 20:13",
+    Explanation = "This one’s pretty straightforward: don’t take someone’s life. But it’s not just about avoiding extreme violence — it’s about valuing life, period. God’s saying, 'Every person matters. Don’t destroy what I’ve created.' In today’s world, this commandment speaks to more than just crime — it’s about how we treat people emotionally, mentally, and socially. Words can wound, neglect can harm, and hate can dehumanize. Jesus even took it deeper, saying that anger and contempt can be just as damaging as physical violence. So this commandment is really about choosing life — in how we speak, act, and relate to others.",
+    Scriptures = new[] {
+        new { Verse = "Matthew 5:21-22", Text = "'...Anyone who is angry with a brother or sister will be subject to judgment...' Jesus raises the bar — it’s not just about murder, it’s about the heart behind it. Anger, insults, and bitterness matter too." },
+        new { Verse = "Genesis 9:6", Text = "'Whoever sheds human blood, by humans shall their blood be shed...' This verse highlights the sacredness of life — every person is made in God’s image, so taking a life is a serious offense." },
+        new { Verse = "1 John 3:15", Text = "'Anyone who hates a brother or sister is a murderer...' John echoes Jesus’ teaching — harboring hate is spiritually destructive. It’s a call to love, even when it’s hard." }
+    }
+},
+new {
+    Title = "You shall not commit adultery",
+    Verse = "Exodus 20:14",
+    Explanation = "This isn’t just about cheating — it’s about honoring trust, intimacy, and the sacredness of relationships. Adultery breaks more than vows; it breaks hearts, homes, and the deep connection that’s meant to reflect God’s faithfulness. In a modern context, this commandment speaks to loyalty, emotional integrity, and how we handle desire. It’s not just about physical acts — it’s about where our eyes, thoughts, and intentions go. Jesus even said that lust in the heart is a form of adultery. So this commandment calls us to be intentional, respectful, and real in how we love.",
+    Scriptures = new[] {
+        new { Verse = "Matthew 5:27-28", Text = "'...Anyone who looks at a woman lustfully has already committed adultery with her in his heart...' Jesus flips the script — it’s not just about actions, it’s about mindset. Purity starts in the heart." },
+        new { Verse = "Proverbs 6:32", Text = "'But a man who commits adultery has no sense; whoever does so destroys himself.' This verse hits hard — adultery isn’t just a mistake, it’s self-sabotage. It damages both the person and the relationship." },
+        new { Verse = "Hebrews 13:4", Text = "'Marriage should be honored by all, and the marriage bed kept pure...' A reminder that faithfulness is a community value — it’s about honoring love, not just avoiding scandal." }
+    }
+},
+new {
+    Title = "You shall not steal",
+    Verse = "Exodus 20:15",
+    Explanation = "This isn’t just about swiping someone’s wallet — it’s about respecting boundaries, ownership, and trust. Stealing can look like plagiarism, cheating, exploiting someone’s time, or even withholding credit where it’s due. It’s about more than possessions — it’s about integrity. In today’s world, this commandment challenges us to live honestly, give generously, and honor what belongs to others — whether that’s physical stuff, ideas, or emotional space. It’s a call to be trustworthy in a culture that often celebrates shortcuts.",
+    Scriptures = new[] {
+        new { Verse = "Ephesians 4:28", Text = "'Anyone who has been stealing must steal no longer, but must work, doing something useful with their own hands...' Paul flips the narrative — from taking to contributing. It’s about becoming someone who adds value." },
+        new { Verse = "Leviticus 19:11", Text = "'Do not steal. Do not lie. Do not deceive one another.' This verse links stealing with dishonesty — showing how theft erodes relationships and community trust." },
+        new { Verse = "Proverbs 10:2", Text = "'Ill-gotten treasures have no lasting value, but righteousness delivers from death.' A reminder that quick gains don’t last — but living right has long-term impact." }
+    }
+},
+new {
+    Title = "You shall not give false testimony against your neighbor",
+    Verse = "Exodus 20:16",
+    Explanation = "This isn’t just about lying in court — it’s about protecting people’s reputations, telling the truth, and refusing to twist facts to suit ourselves. False testimony can show up as gossip, slander, exaggeration, or even silence when truth is needed. It’s a call to speak with integrity, especially when someone else’s name is on the line. In today’s world, this commandment hits hard in the age of social media, cancel culture, and viral misinformation. God’s saying: 'Don’t weaponize your words. Use them to build, not break.' It’s about being a trustworthy voice in a noisy world.",
+    Scriptures = new[] {
+        new { Verse = "Proverbs 19:5", Text = "'A false witness will not go unpunished, and whoever pours out lies will not go free.' Truth matters — and lies have consequences, even if they’re subtle or socially accepted." },
+        new { Verse = "James 3:6", Text = "'The tongue is a fire... it corrupts the whole body...' James reminds us how powerful words are — they can heal or destroy. False testimony is like a spark that can burn down trust." },
+        new { Verse = "Zechariah 8:16", Text = "'Speak the truth to each other, and render true and sound judgment in your courts.' A vision for community built on honesty, fairness, and mutual respect." }
+    }
+},
+new {
+    Title = "You shall not covet your neighbor's house, wife, or possessions",
+    Verse = "Exodus 20:17",
+    Explanation = "This commandment isn’t just about wanting what someone else has — it’s about letting that desire twist your heart. Coveting is comparison gone toxic. It’s when admiration turns into envy, and longing becomes resentment. God’s not saying 'don’t dream' — He’s saying don’t let your dreams be driven by someone else’s life. In today’s world, this hits hard in the age of Instagram lifestyles and curated perfection. Coveting can sneak in through scrolling, subtle jealousy, or feeling 'less than' because someone else seems to have more. This commandment invites us to gratitude, contentment, and celebrating others without losing ourselves.",
+    Scriptures = new[] {
+        new { Verse = "Luke 12:15", Text = "'Watch out! Be on your guard against all kinds of greed; life does not consist in an abundance of possessions.' Jesus reminds us that real life isn’t about stuff — it’s about soul." },
+        new { Verse = "James 3:16", Text = "'For where you have envy and selfish ambition, there you find disorder and every evil practice.' Envy doesn’t just sit quietly — it stirs up chaos. This verse shows how coveting can unravel peace." },
+        new { Verse = "Philippians 4:11-12", Text = "'...I have learned to be content whatever the circumstances...' Paul models the antidote to coveting: contentment. It’s not passive — it’s powerful." }
+    }
+}
+    };
+
+    var currentCommandment = commandmentData[commandmentNumber - 1];
+}
+
+<div class="container mt-4">
+    <div class="hero-card text-center mb-5" style="background: url('/images/commandment-@(commandmentNumber)-detail-bg.jpg') center/cover no-repeat;">
+        <h1 class="hero-title">Commandment @commandmentNumber</h1>
+        <p class="hero-quote">@currentCommandment.Title — @currentCommandment.Verse</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <img src="/images/commandment-@(commandmentNumber).jpg" class="card-img-top" alt="@currentCommandment.Title">
+                <div class="card-body">
+                    <blockquote class="blockquote mb-4">
+                        <p class="lead">@currentCommandment.Title</p>
+                        <footer class="blockquote-footer">@currentCommandment.Verse</footer>
+                    </blockquote>
+
+                    <h4 class="section-title">Explanation</h4>
+                    <p>@currentCommandment.Explanation</p>
+
+                    <h4 class="section-title">Related Scriptures</h4>
+                    <div class="scriptures-container">
+                        @foreach (var scripture in currentCommandment.Scriptures)
+                        {
+                            <div class="scripture-card mb-3">
+                                <h5>@scripture.Verse</h5>
+                                <p>@scripture.Text</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a asp-controller="Commandments" asp-action="Index" class="btn btn-accent">Back to All Commandments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #0d0d0d;
+        color: #f5f5f5;
+        font-family: 'Open Sans', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.7;
+    }
+
+    .hero-card {
+        position: relative;
+        border-radius: 15px;
+        padding: 60px 40px;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        color: white;
+    }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0.7);
+        }
+
+        .hero-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: #f2858e !important;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+    }
+
+    .hero-quote {
+        font-size: 1.3rem;
+        font-style: italic;
+        color: #ffffff;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(122, 34, 70, 0.25);
+        background-color: #1a1a1a;
+        color: #f5f5f5;
+        border: 1px solid #7a2246;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .card-title {
+        color: #f2858e !important;
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .card-text {
+        color: #e0e0e0;
+    }
+
+    .blockquote {
+        border-left: 4px solid #7a2246;
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .blockquote-footer {
+        color: #b8b8b8;
+        font-style: italic;
+    }
+
+    .section-title {
+        color: #f2858e !important;
+        position: relative;
+        padding-bottom: 12px;
+        margin: 2rem 0 1.5rem;
+        font-weight: 600;
+    }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #7a2246;
+        }
+
+    .scripture-card {
+        background-color: rgba(122, 34, 70, 0.1);
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #7a2246;
+        transition: transform 0.3s ease;
+    }
+
+        .scripture-card:hover {
+            transform: translateX(5px);
+        }
+
+        .scripture-card h5 {
+            color: #f2858e;
+            margin-bottom: 0.5rem;
+        }
+
+    .btn-accent {
+        background-color: #7a2246;
+        color: #ffffff !important;
+        font-weight: bold;
+        padding: 12px 24px;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        border: 2px solid #7a2246;
+    }
+
+        .btn-accent:hover {
+            background-color: transparent;
+            color: #f2858e !important;
+            border: 2px solid #f2858e;
+        }
+
+    .lead {
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: #f2858e;
+    }
+</style>
+
+<!-- Add Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
